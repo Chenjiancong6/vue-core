@@ -21,8 +21,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(vue@3.5.31)
       '@cjc/hooks':
-        specifier: ^1.0.2
-        version: 1.0.2(vue@3.5.31)
+        specifier: ^1.0.3
+        version: 1.0.3(vue@3.5.31)
       '@cjc/image-skeleton':
         specifier: ^1.0.0
         version: 1.0.0
@@ -212,8 +212,8 @@ packages:
   '@cjc/gaode-map@1.0.0':
     resolution: {integrity: sha512-FkY2M8/eSoCVQPl3jEUpqkBKVCs/o/tnstyMHL3i4q927Lwkb0hg3hU5R7syqro2DAWoyxkpzqiwYIWRXyZwtg==}
 
-  '@cjc/hooks@1.0.2':
-    resolution: {integrity: sha512-rdO87Cv290hxD4FTGov3sHr6yr6vp834eadzcmOu+yUTm5Dmt0mGLfK/noiFfBMgFVmCHxbJ3kWsXTCF/8TRvQ==}
+  '@cjc/hooks@1.0.3':
+    resolution: {integrity: sha512-j1KDcjghXtuxOGKWHaJfWO6fq6ThO8Q2niSy9clmCOt+bPosAsh2CMhIz0PiuR6UQa9SCFZQZjFKY49EeU0L+A==}
 
   '@cjc/image-skeleton@1.0.0':
     resolution: {integrity: sha512-av9Gb2sHEkB37i6QY+dzyKcAgSOCA0KDf3Wexk3ZakfwpIv8KgWRABtgRK+MCV+R2LDAFb9sw5xbECpS/PpHug==}
@@ -3499,9 +3499,10 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@cjc/hooks@1.0.2(vue@3.5.31)':
+  '@cjc/hooks@1.0.3(vue@3.5.31)':
     dependencies:
       element-plus: 2.13.6(vue@3.5.31)
+      html2canvas: 1.4.1
     transitivePeerDependencies:
       - typescript
       - vue
@@ -3510,7 +3511,7 @@ snapshots:
 
   '@cjc/list-scroll-lazy-loading@1.0.0(vue@3.5.31)':
     dependencies:
-      '@cjc/hooks': 1.0.2(vue@3.5.31)
+      '@cjc/hooks': 1.0.3(vue@3.5.31)
       lodash-es: 4.17.23
     transitivePeerDependencies:
       - typescript

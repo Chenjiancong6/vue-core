@@ -185,7 +185,8 @@
  * 展示 target / exclude / backgroundColor / imageType / quality / scale / useCORS / allowTaint / ignoreSelf 等配置项用法
  */
 import { reactive, ref } from 'vue'
-import { useScreenshot } from '@/hooks/use-screenshot'
+// import { useScreenshot } from '@/hooks/use-screenshot'
+import { useScreenshot } from '@cjc/hooks';
 
 // 调用 hooks 拿到 capture 方法
 const { capture } = useScreenshot()
