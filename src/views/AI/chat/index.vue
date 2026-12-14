@@ -17,11 +17,11 @@
                   <div class="ai-msg-reasoning-content__arrow" :class="{'has-expand': expandMap[item.id]}"> <Icon icon="svg-icon:arrow_down" /></div>
                 </div>
                 <template v-if="expandMap[item.id]">
-                  <VueMarkdown :source="item.reasoning_content" />
+                  <MarkdownText :source="item.reasoning_content" />
                 </template>
               </div>
               <div class="ai-msg-content">
-                <VueMarkdown :source="item.content" />
+                <MarkdownText :source="item.content" />
               </div>
             </div>
           </template>
@@ -38,7 +38,7 @@ import { Event } from '@/events/event'
 import { sendMessage, initStoreNoStream, resetStoreNoStream } from './no-stream/ai-msg-store';
 import { msgList } from './ai-message-list-store';
 import BottomInputCom from './components/bottom-input-com/index.vue';
-import VueMarkdown from 'vue-markdown-render';
+import MarkdownText from '@/components/markdown-text/index.vue';
 import Icon from '@cjc/vue3-svg-icon';
 import { useLLMLocalStorage } from "@/ai-lib/ai-llm/use-llm-localStorage";
 
