@@ -2,9 +2,8 @@
   <div class="bottom-input-com--wrap">
     <div class="bottom-input-com--container">
       <div class="bottom-input-com--input">
-        <div class="ask-ai-input-container" contenteditable="true" @input="inputText = $event.target.textContent"
+        <div ref="inputRef" class="ask-ai-input-container" contenteditable="true"
           @keydown.enter="handleKeyDown">
-          {{ inputText }}
         </div>
       </div>
       <div class="bottom-input-com--btn-group">
@@ -50,7 +49,7 @@ import AIModelList from './components/ai-model-list.vue';
 import NewDialogue from './components/new-dialogue.vue';
 import { useLLMLocalStorage } from '@/ai-lib/ai-llm/use-llm-localStorage';
 
-const inputText = ref('');
+const inputRef = ref<HTMLDivElement>();
 
 const hasLLMStream = ref<boolean>(false);
 
@@ -64,26 +63,27 @@ const setSwitchStream = (flag: boolean) => {
   setIsllmStream(flag);
 }
 
-const handleKeyDown = (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
     e.preventDefault(); // 阻止默认的回车换行行为
     handleSendMsg();    // 调用发送消息函数
   }
 }
 
 const handleSendMsg = () => {
-  if (inputText.value.trim() === '') return;
+  const text = inputRef.value?.textContent?.trim() ?? '';
+  if (!text) return;
   if (hasLLMStream.value) {
     // 流式处理
-    let flag = sendStreamMsg(inputText.value);
-    if(!flag) return;
+    const flag = sendStreamMsg(text);
+    if (!flag) return;
   } else {
     // 非流式处理
-    let flag = sendMessage(inputText.value);
-    if(!flag) return;
+    const flag = sendMessage(text);
+    if (!flag) return;
   }
   // 清空输入框
-  inputText.value = '';
+  if (inputRef.value) inputRef.value.textContent = '';
 }
 
 
