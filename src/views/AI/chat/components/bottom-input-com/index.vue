@@ -94,12 +94,14 @@ const handleSendMsg = () => {
   bottom: 20px;
   left: 60%;
   transform: translateX(-60%);
+  width: 60%;
+  max-width: 1060px;
 }
 
 .bottom-input-com--container {
   display: flex;
   flex-direction: column;
-  width: 1060px;
+  width: 100%;
   min-height: 110px;
   border: 1px solid #c1c1c1;
   border-radius: 10px;
